@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171616">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<title>استوديو التخطيط | مساحة المصمم</title>
+<style>
+:root{
+ --bg:#171616;--surface:#201f1e;--surface2:#292725;--surface3:#302e2b;
+ --text:#f5f2ed;--muted:#aaa49b;--line:#3b3834;--accent:#f4a38f;
+ --accent2:#f7c4b6;--ink:#211a18;--good:#9bd3a5;--warn:#f0ce82;
+ --shadow:0 18px 50px #0003;--radius:18px;
+}
+body.light{
+ --bg:#f4f1ed;--surface:#fffdfa;--surface2:#f0ebe5;--surface3:#e8e1d9;
+ --text:#24201d;--muted:#756d65;--line:#ded6cd;--accent:#c9513c;
+ --accent2:#8f3026;--ink:#fff;--good:#267342;--warn:#986b16;
+ --shadow:0 15px 40px #4c382015;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.85 Tahoma,Arial,sans-serif;transition:background .2s,color .2s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1250px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:45px;height:45px;border-radius:15px;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-size:23px;font-weight:900}
+.brand b{display:block;font-size:17px}.brand small{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid transparent;border-radius:11px;background:var(--accent);color:var(--ink);font-weight:bold;padding:10px 14px}
+.btn.secondary{background:var(--surface2);border-color:var(--line);color:var(--text)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn.small{font-size:12px;padding:7px 10px}
+.hero{padding:35px 0 25px;max-width:850px}.eyebrow{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:.4px}
+h1{font-size:clamp(29px,5vw,48px);line-height:1.3;margin:8px 0 12px}
+.hero p{color:var(--muted);margin:0;max-width:760px}
+.progressbox{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:14px;margin:8px 0 18px}
+.progress-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:9px}
+.track{height:8px;background:var(--surface3);border-radius:99px;overflow:hidden}.track span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:17px;align-items:start}
+.sidebar{position:sticky;top:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px}
+.navtitle{padding:8px 10px;color:var(--muted);font-size:11px}
+.nav{width:100%;display:flex;align-items:center;gap:10px;text-align:right;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:10px;margin:2px 0}
+.nav .num{width:25px;height:25px;border-radius:8px;background:var(--surface2);display:grid;place-items:center;font-size:11px;flex:none}
+.nav.active{background:var(--accent);color:var(--ink);font-weight:bold}.nav.active .num{background:#ffffff55;color:inherit}
+.nav.done .num{background:var(--good);color:#132018}
+main{min-width:0}.step{display:none}.step.active{display:block}
+.stephead{margin:0 0 16px}.stephead h2{font-size:24px;margin:0}.stephead p{margin:2px 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}
+.card{grid-column:span 12;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0;box-shadow:var(--shadow)}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}
+h3{font-size:16px;margin:0 0 8px}.sub{font-size:12px;color:var(--muted);margin:0 0 12px}
+.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+input,textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+textarea{min-height:100px;resize:vertical}
+.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:99px;padding:7px 12px;font-size:12px}
+.pill.selected{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:bold}
+.checkrow{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.checkrow:last-child{border:0}.checkrow input{width:auto;margin-top:7px;accent-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.callout{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));border-radius:12px;padding:12px;font-size:12px}
+.stepnav{display:flex;justify-content:space-between;gap:10px;margin-top:17px}
+.stepnav .btn{min-width:115px}
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.summary-item{padding:12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;min-width:0}
+.summary-item small{display:block;color:var(--muted);font-size:11px}.summary-item b{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-top:3px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0}
+@media(max-width:800px){.app{padding:13px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow-x:auto;gap:4px;padding:7px}.navtitle{display:none}.nav{white-space:nowrap;width:auto;flex:none;padding:8px}.nav .num{width:22px;height:22px}.c6,.c4,.c8{grid-column:span 12}.hero{padding:25px 0 18px}.two{grid-template-columns:1fr}.actions .btn{padding:8px 10px;font-size:12px}}
+@media(max-width:430px){.brand small{display:none}.summary{grid-template-columns:1fr}.stephead h2{font-size:21px}}
+@media print{
+ body{background:#fff!important;color:#111!important}.app{max-width:none;padding:0}.no-print,header,.hero,.progressbox,.sidebar,.stepnav,footer{display:none!important}
+ .layout{display:block}.step{display:none!important}#report{display:block!important}.card,.summary-item{background:#fff!important;color:#111!important;border:1px solid #ddd!important;box-shadow:none!important;break-inside:avoid}
+ .summary-item small,.muted,.sub{color:#555!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="no-print">
+ <div class="brand"><div class="mark">✳</div><div><b>استوديو التخطيط</b><small>خطّط تصميمك قبل ما تبدأ تنفيذه</small></div></div>
+ <div class="actions"><button class="btn secondary" id="themeBtn">☀️ الوضع النهاري</button><button class="btn secondary" id="saveBtn">حفظ التقدم</button></div>
+</header>
+<section class="hero no-print">
+ <div class="eyebrow">DESIGN PROJECT PLANNER</div>
+ <h1>من فكرة في دماغك<br><span style="color:var(--accent)">لتصميم واضح ومدروس.</span></h1>
+ <p>مساحة واحدة لتجهيز أي مشروع تصميم: بوست سوشيال ميديا، هوية بصرية، إعلان، غلاف، واجهة تطبيق، مطبوعات أو غيره. جاوب على الأساسيات فقط، وسجّل قراراتك قبل ما تفتح برنامج التصميم.</p>
+</section>
+<div class="progressbox no-print"><div class="progress-top"><span id="progressLabel">تقدم التخطيط</span><b id="progressText">0%</b></div><div class="track"><span id="progressBar"></span></div></div>
+<div class="layout">
+<aside class="sidebar no-print">
+ <div class="navtitle">مسار تجهيز المشروع</div>
+ <button class="nav active" data-step="0"><span class="num">١</span> فكرة المشروع</button>
+ <button class="nav" data-step="1"><span class="num">٢</span> الهدف والجمهور</button>
+ <button class="nav" data-step="2"><span class="num">٣</span> المحتوى والرسالة</button>
+ <button class="nav" data-step="3"><span class="num">٤</span> المواصفات والتسليم</button>
+ <button class="nav" data-step="4"><span class="num">٥</span> الاتجاه البصري</button>
+ <button class="nav" data-step="5"><span class="num">✓</span> ملخص المشروع</button>
+</aside>
+<main>
+<section class="step active" data-index="0">
+ <div class="stephead"><h2>١. فكرة المشروع</h2><p>ابدأ بتعريف بسيط للمطلوب. كل ما كانت الفكرة واضحة، التنفيذ هيكون أسهل.</p></div>
+ <div class="grid">
+  <div class="card c6"><h3>بيانات أساسية</h3>
+   <div class="field"><label>اسم المشروع أو عنوان التصميم</label><input data-save="projectName" placeholder="مثال: حملة إطلاق منتج جديد"></div>
+   <div class="field"><label>نوع التصميم</label><select data-save="designType"><option value="">اختر نوع التصميم</option><option>بوست سوشيال ميديا</option><option>حملة إعلانية</option><option>هوية بصرية / لوجو</option><option>غلاف كتاب أو ألبوم</option><option>تصميم مطبوعات</option><option>واجهة موقع أو تطبيق UI/UX</option><option>صورة مصغرة لفيديو</option><option>عرض تقديمي</option><option>إنفوجرافيك</option><option>تصميم تغليف منتج</option><option>تصميم آخر</option></select></div>
+   <div class="field"><label>اسم العميل أو العلامة التجارية (اختياري)</label><input data-save="client" placeholder="اسم الشخص أو البراند"></div>
+   <div class="field"><label>وصف الفكرة في سطرين</label><textarea data-save="idea" placeholder="إيه التصميم اللي هتعمله؟ وفكرته الأساسية إيه؟"></textarea></div>
+  </div>
+  <div class="card c6"><h3>سياق المشروع</h3>
+   <div class="callout">نصيحة: لو بتعمل مشروع بورتفوليو، تعامل معاه كأنه طلب عميل حقيقي وحدد له هدفًا وموعدًا للتسليم.</div>
+  </div>
+ </div>
+</section>
+<section class="step" data-index="1">
+ <div class="stephead"><h2>٢. الهدف والجمهور</h2><p>حدد مين المفروض يشوف التصميم، وإيه النتيجة اللي عايز تحققها.</p></div>
+ <div class="grid">
+  <div class="card c6"><h3>هدف التصميم</h3><p class="sub">اختار الهدف الأساسي، وممكن تحدد أكثر من هدف.</p>
+   <div class="pills" data-choice="goals" data-multi="true">
+    <button class="pill">زيادة المبيعات</button><button class="pill">التعريف ببراند</button><button class="pill">إطلاق منتج</button><button class="pill">زيادة التفاعل</button><button class="pill">توصيل معلومة</button><button class="pill">بناء الثقة</button><button class="pill">جذب الانتباه</button><button class="pill">هدف آخر</button>
+   </div>
+   <div class="field"><label>الرسالة أو النتيجة المطلوبة</label><textarea data-save="goalDetail" placeholder="بعد ما الجمهور يشوف التصميم، عايزه يعرف أو يعمل إيه؟"></textarea></div>
+  </div>
+  <div class="card c6"><h3>الجمهور المستهدف</h3>
+   <div class="field"><label>مين الجمهور؟</label><input data-save="audience" placeholder="مثال: شباب مهتمين بالتكنولوجيا من 18 إلى 30 سنة"></div>
+   <div class="two"></div>
+   </div>
+ </div>
+</section>
+<section class="step" data-index="2">
+ <div class="stephead"><h2>٣. المحتوى والرسالة</h2><p>جهّز الكلام والعناصر اللي لازم تظهر في التصميم قبل مرحلة الترتيب.</p></div>
+ <div class="grid">
+  <div class="card c6"><h3>النصوص الأساسية</h3>
+   <div class="field"><label>العنوان الرئيسي</label><input data-save="headline" placeholder="أهم جملة لازم تظهر"></div>
+   <div class="field"><label>النص المساند</label><textarea data-save="bodyCopy" placeholder="تفاصيل أو شرح مختصر"></textarea></div>
+   <div class="field"><label>دعوة لاتخاذ إجراء (CTA)</label><input data-save="cta" placeholder="مثال: اطلب الآن – اعرف المزيد"></div>
+   </div>
+  <div class="card c6"><h3>عناصر التصميم</h3><p class="sub">حدد العناصر المطلوبة عشان متنساش حاجة أثناء التنفيذ.</p>
+   <div id="elementsList">
+    <label class="checkrow"><input type="checkbox" data-check="logo"> شعار البراند</label>
+    <label class="checkrow"><input type="checkbox" data-check="product"> صورة المنتج أو العنصر الرئيسي</label>
+    <label class="checkrow"><input type="checkbox" data-check="people"> صور أشخاص</label>
+    <label class="checkrow"><input type="checkbox" data-check="icons"> أيقونات أو رسومات توضيحية</label>
+    <label class="checkrow"><input type="checkbox" data-check="social"> حسابات أو بيانات التواصل</label>
+    <label class="checkrow"><input type="checkbox" data-check="legal"> شروط أو تنويه ضروري</label>
+   </div>
+   </div>
+ </div>
+</section>
+<section class="step" data-index="3">
+ <div class="stephead"><h2>٤. المواصفات والتسليم</h2><p>حدد مكان استخدام التصميم ومقاساته وصيغ الملفات المطلوبة.</p></div>
+ <div class="grid">
+  <div class="card c6"><h3>مكان الاستخدام والمقاس</h3>
+   <div class="field"><label>منصة أو مكان النشر</label><select data-save="platform"><option value="">اختر المنصة</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>Website</option><option>Mobile App</option><option>طباعة</option><option>أكثر من منصة</option><option>استخدام آخر</option></select></div>
+   <div class="field"><label>المقاس أو الأبعاد</label><input data-save="dimensions" placeholder="مثال: 1080 × 1350 px أو A4"></div>
+   </div>
+  <div class="card c6"><h3>ملفات التسليم</h3>
+   <div class="pills" data-choice="formats" data-multi="true">
+    <button class="pill">JPG</button><button class="pill">PNG</button><button class="pill">PDF</button><button class="pill">SVG</button><button class="pill">PSD</button><button class="pill">AI</button><button class="pill">Figma</button><button class="pill">ملف مفتوح آخر</button>
+   </div>
+   </div>
+ </div>
+</section>
+<section class="step" data-index="4">
+ <div class="stephead"><h2>٥. الاتجاه البصري</h2><p>حدد الإحساس والشكل العام للتصميم قبل ما تختار التفاصيل.</p></div>
+ <div class="grid">
+  <div class="card c6"><h3>الأسلوب البصري</h3>
+   <div class="pills" data-choice="style" data-multi="true">
+    <button class="pill">Minimal / بسيط</button><button class="pill">Modern / عصري</button><button class="pill">Bold / جريء</button><button class="pill">Luxury / فاخر</button><button class="pill">Playful / مرح</button><button class="pill">Corporate / رسمي</button><button class="pill">Retro / كلاسيكي</button><button class="pill">Futuristic / مستقبلي</button><button class="pill">Editorial / تحريري</button><button class="pill">Experimental / تجريبي</button>
+   </div>
+   <div class="field"><label>وصف الإحساس المطلوب</label><textarea data-save="mood" placeholder="مثال: تصميم هادئ وواثق، واضح، مع لمسة تقنية..."></textarea></div>
+   </div>
+  <div class="card c6"><h3>توجيهات الألوان والخطوط</h3>
+   <div class="field"><label>ألوان مفضلة أو أكواد محددة</label><input data-save="colors" placeholder="مثال: #171616، #F95C4B، أبيض"></div>
+   <div class="field"><label>توجيه الخطوط</label><input data-save="fonts" placeholder="مثال: عربي هندسي واضح + إنجليزي Sans Serif"></div>
+   </div>
+  <div class="card"><div class="callout">مش لازم تختار كل حاجة من البداية. اكتب اتجاهًا مبدئيًا، وبعد أول مسودة راجع هل الشكل بيخدم الهدف والجمهور ولا لأ.</div></div>
+ </div>
+</section>
+<section class="step" data-index="5" id="report">
+ <div class="stephead"><h2>ملخص المشروع</h2><p>كل قراراتك في مكان واحد. راجعها وصدّرها كملف PDF أو صورة JPG.</p></div>
+ <div class="card">
+  <div class="row between no-print" style="margin-bottom:14px"><div><h3 style="margin:0">Project Brief</h3><div class="sub">ملخص تجهيز مشروع التصميم</div></div><div class="actions"><button class="btn" id="pdfBtn">تصدير PDF</button><button class="btn secondary" id="jpgBtn">تصدير JPG</button><button class="btn ghost" id="copyBtn">نسخ الملخص</button></div></div>
+  <div class="summary" id="summary"></div>
+  <div class="field no-print" style="margin-top:17px"><label>ملاحظات عامة / تعليمات خاصة</label><textarea data-save="generalNotes" placeholder="أي شيء إضافي تحب تحتفظ به في ملف المشروع"></textarea></div>
+  <div class="callout no-print">التصدير PDF يفتح نافذة الطباعة لاختيار «حفظ كملف PDF». تصدير JPG يحتاج اتصال إنترنت لتحميل مكتبة تحويل الصفحة إلى صورة.</div>
+ </div>
+</section>
+<div class="stepnav no-print"><button class="btn secondary" id="prevBtn">← السابق</button><span class="sub" id="stepCounter" style="align-self:center;margin:0">الخطوة ١ من ٦</span><button class="btn" id="nextBtn">التالي ←</button></div>
+</main>
+</div>
+<footer>استوديو التخطيط · بيانات المشروع تُحفظ محليًا على جهازك داخل المتصفح.</footer>
+</div>
+<script>
+const steps=[...document.querySelectorAll('.step')], nav=[...document.querySelectorAll('.nav')];
+let current=0;
+const storageKey='designPlannerStudioV2';
+const getData=()=>{const d={};document.querySelectorAll('[data-save]').forEach(e=>d[e.dataset.save]=e.value);document.querySelectorAll('[data-check]').forEach(e=>d['check_'+e.dataset.check]=e.checked);document.querySelectorAll('[data-choice]').forEach(w=>d['choice_'+w.dataset.choice]=[...w.querySelectorAll('.pill.selected')].map(b=>b.textContent.trim()));return d};
+function save(){localStorage.setItem(storageKey,JSON.stringify(getData()));const b=document.getElementById('saveBtn');if(b){b.textContent='تم الحفظ ✓';setTimeout(()=>b.textContent='حفظ التقدم',1300)}}
+function load(){try{const d=JSON.parse(localStorage.getItem(storageKey)||'{}');document.querySelectorAll('[data-save]').forEach(e=>{if(d[e.dataset.save]!==undefined)e.value=d[e.dataset.save]});document.querySelectorAll('[data-check]').forEach(e=>e.checked=!!d['check_'+e.dataset.check]);document.querySelectorAll('[data-choice]').forEach(w=>(d['choice_'+w.dataset.choice]||[]).forEach(v=>[...w.querySelectorAll('.pill')].find(b=>b.textContent.trim()===v)?.classList.add('selected')))}catch(e){}}
+function show(n){current=Math.max(0,Math.min(steps.length-1,n));steps.forEach((s,i)=>s.classList.toggle('active',i===current));nav.forEach((b,i)=>{b.classList.toggle('active',i===current);b.classList.toggle('done',i<current)});document.getElementById('prevBtn').disabled=current===0;document.getElementById('nextBtn').textContent=current===steps.length-1?'العودة للبداية ↻':'التالي ←';document.getElementById('stepCounter').textContent=`الخطوة ${current+1} من ${steps.length}`;document.getElementById('stepCounter').style.visibility=current===steps.length-1?'hidden':'visible';updateProgress();if(current===5)renderSummary();window.scrollTo({top:0,behavior:'smooth'})}
+function updateProgress(){const fields=[...document.querySelectorAll('[data-save]')];const checks=[...document.querySelectorAll('[data-check]')];const filled=fields.filter(e=>e.value.trim()).length+checks.filter(e=>e.checked).length;const total=fields.length+checks.length;const pct=Math.round(filled/total*100);document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressText').textContent=pct+'%';document.getElementById('progressLabel').textContent=`تم ملء ${filled} من ${total} خانة`;}
+nav.forEach(b=>b.addEventListener('click',()=>{save();show(+b.dataset.step)}));
+document.getElementById('prevBtn').onclick=()=>show(current-1);
+document.getElementById('nextBtn').onclick=()=>{if(current===steps.length-1)show(0);else{save();show(current+1)}};
+document.querySelectorAll('[data-save],[data-check]').forEach(e=>e.addEventListener('input',()=>{save();updateProgress()}));
+document.querySelectorAll('[data-choice]').forEach(w=>w.addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;if(w.dataset.multi!=='true')w.querySelectorAll('.pill').forEach(x=>x.classList.remove('selected'));b.classList.toggle('selected');save();updateProgress()}));
+const themeBtn=document.getElementById('themeBtn');
+function setTheme(t){document.body.classList.toggle('light',t==='light');themeBtn.textContent=t==='light'?'🌙 الوضع الليلي':'☀️ الوضع النهاري';localStorage.setItem('designPlannerTheme',t)}
+themeBtn.onclick=()=>setTheme(document.body.classList.contains('light')?'dark':'light');setTheme(localStorage.getItem('designPlannerTheme')||'dark');
+function renderSummary(){const d=getData();const labels={
+projectName:'اسم المشروع',designType:'نوع التصميم',client:'العميل / البراند',idea:'فكرة المشروع',projectContext:'سياق المشروع',reason:'سبب التنفيذ',deadline:'موعد التسليم',
+goals:'أهداف التصميم',goalDetail:'النتيجة المطلوبة',audience:'الجمهور المستهدف',age:'الفئة العمرية',market:'السوق / المكان',audienceNeeds:'احتياجات الجمهور',knowledge:'مستوى معرفة الجمهور',
+headline:'العنوان الرئيسي',bodyCopy:'النص المساند',cta:'دعوة الإجراء',extraInfo:'معلومات إضافية',otherElements:'عناصر أخرى',
+platform:'مكان الاستخدام',dimensions:'المقاس',orientation:'الاتجاه',variants:'مقاسات إضافية',formats:'صيغ التسليم',quantity:'عدد النسخ',technical:'متطلبات فنية',delivery:'طريقة التسليم',
+style:'الأسلوب البصري',mood:'الإحساس المطلوب',boldness:'مستوى الجرأة',colors:'الألوان المفضلة',avoidColors:'ألوان يفضل تجنبها',fonts:'توجيه الخطوط',composition:'التكوين والتوزيع',
+ref1:'مرجع ١',ref2:'مرجع ٢',ref3:'مرجع ٣',sources:'مصادر أخرى',referenceLikes:'ما أعجبك في المراجع',referenceAvoid:'ما يجب تجنبه',ownTwist:'لمستك الخاصة',
+estimatedTime:'الوقت المتوقع',software:'البرامج والأدوات',challenge:'التحدي المتوقع',solution:'الحل المقترح',workNotes:'ملاحظات التنفيذ',finalNotes:'ملاحظات قبل التسليم',generalNotes:'ملاحظات عامة'};
+const box=document.getElementById('summary');box.innerHTML='';Object.entries(labels).forEach(([k,l])=>{let v=d[k];if(Array.isArray(v))v=v.join('، ');if(v&&String(v).trim()){const item=document.createElement('div');item.className='summary-item';const small=document.createElement('small');small.textContent=l;const strong=document.createElement('b');strong.textContent=v;item.append(small,strong);box.append(item)}});if(!box.children.length)box.innerHTML='<div class="summary-item">لسه مفيش بيانات. ارجع للخطوات وابدأ املأ تفاصيل المشروع.</div>';}
+document.getElementById('pdfBtn').onclick=()=>{renderSummary();window.print()};
+document.getElementById('copyBtn').onclick=async()=>{renderSummary();const txt=[...document.querySelectorAll('.summary-item')].map(x=>x.innerText.replace('\n',': ')).join('\n');try{await navigator.clipboard.writeText(txt);alert('تم نسخ ملخص المشروع')}catch(e){alert('المتصفح منع النسخ التلقائي.')}};
+document.getElementById('jpgBtn').onclick=async()=>{renderSummary();const target=document.querySelector('#report .card');try{if(!window.html2canvas){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}const canvas=await html2canvas(target,{backgroundColor:getComputedStyle(document.body).getPropertyValue('--surface'),scale:2,useCORS:true});const a=document.createElement('a');a.download=(document.querySelector('[data-save="projectName"]').value||'design-project')+'.jpg';a.href=canvas.toDataURL('image/jpeg',.94);a.click()}catch(e){alert('تعذر إنشاء الصورة. تأكد من اتصال الإنترنت ثم جرّب مرة أخرى.')}};
+document.getElementById('saveBtn').onclick=save;
+load();show(0);updateProgress();
+</script>
+</body></html>
